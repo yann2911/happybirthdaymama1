@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Ulang Tahun Mama</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Dancing+Script:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    .font-playfair {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .font-dancing {
+      font-family: 'Dancing Script', cursive;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    
+    @keyframes float-reverse {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(-5deg); }
+    }
+    
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    
+    @keyframes confetti-fall {
+      0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100%) rotate(720deg); opacity: 0; }
+    }
+    
+    @keyframes envelope-open-top {
+      0% { transform: rotateX(0deg); }
+      100% { transform: rotateX(-75deg); }
+    }
+    
+    @keyframes envelope-body-lift {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-30px) scale(1.05); opacity: 1; }
+    }
+    
+    @keyframes card-slide-up {
+      0% { transform: translateY(40px) scale(0.95); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    
+    @keyframes envelope-fade-out {
+      0% { opacity: 1; }
+      95% { opacity: 1; }
+      100% { opacity: 0; pointer-events: none; }
+    }
+    
+    .envelope-top {
+      animation: envelope-open-top 0.8s ease-in-out 0.3s forwards;
+      transform-origin: top center;
+    }
+    
+    .envelope-body {
+      animation: envelope-body-lift 0.8s ease-out 0.3s forwards;
+    }
+    
+    .envelope-wrapper {
+      animation: envelope-fade-out 0.8s ease-out 1.1s forwards;
+    }
+    
+    .card-enter {
+      animation: card-slide-up 0.6s ease-out 0.8s forwards;
+    }
+    
+    .balloon {
+      animation: float 4s ease-in-out infinite;
+    }
+    
+    .balloon-reverse {
+      animation: float-reverse 3.5s ease-in-out infinite;
+    }
+    
+    .sparkle {
+      animation: sparkle 2s ease-in-out infinite;
+    }
+    
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      animation: confetti-fall 5s linear infinite;
+    }
+    
+    .card-shadow {
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 
+                  0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full m-0 p-0 overflow-auto">
+  <div id="app-wrapper" class="w-full h-full min-h-full flex items-center justify-center p-6" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fbbf24 100%);"><!-- Confetti Background -->
+   <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="confetti rounded-full" style="left: 10%; animation-delay: 0s; background: #ec4899;"></div>
+    <div class="confetti rounded-full" style="left: 20%; animation-delay: 1s; background: #8b5cf6;"></div>
+    <div class="confetti rounded-full" style="left: 30%; animation-delay: 2s; background: #3b82f6;"></div>
+    <div class="confetti rounded-full" style="left: 50%; animation-delay: 0.5s; background: #10b981;"></div>
+    <div class="confetti rounded-full" style="left: 70%; animation-delay: 1.5s; background: #f59e0b;"></div>
+    <div class="confetti rounded-full" style="left: 85%; animation-delay: 2.5s; background: #ef4444;"></div>
+    <div class="confetti rounded-full" style="left: 95%; animation-delay: 3s; background: #ec4899;"></div>
+   </div><!-- Envelope Animation Overlay -->
+   <div class="envelope-wrapper absolute inset-0 flex items-center justify-center pointer-events-none">
+    <div class="relative" style="width: 280px; height: 180px;"><!-- Envelope Back (white base) -->
+     <div class="absolute inset-0 bg-white rounded-lg envelope-body" style="box-shadow: 0 10px 30px rgba(0,0,0,0.2);"></div><!-- Envelope Top Flap -->
+     <div class="absolute top-0 left-0 right-0 bg-gradient-to-b from-pink-100 to-pink-50 envelope-top" style="height: 90px; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+      <div class="absolute inset-0 flex items-center justify-center">
+       <svg width="60" height="40" viewbox="0 0 60 40" class="opacity-40"><path d="M10 20 L30 5 L50 20" stroke="#ec4899" stroke-width="2" fill="none" /> <circle cx="30" cy="12" r="3" fill="#ec4899" />
+       </svg>
+      </div>
+     </div><!-- Envelope Front -->
+     <div class="absolute bottom-0 left-0 right-0 bg-white" style="height: 95px; border-radius: 0 0 8px 8px; display: flex; align-items: center; justify-content: center;">
+      <div class="text-center">
+       <p class="font-dancing text-pink-500 text-xl font-bold">💝 Untuk Mama 💝</p>
+       <p class="text-sm text-gray-400 mt-1">Buka untuk kejutan!</p>
+      </div>
+     </div><!-- Decorative Elements on Envelope -->
+     <div class="absolute top-6 left-6 text-2xl animate-bounce" style="animation-delay: 30.0s;">
+      🎉
+     </div>
+     <div class="absolute top-6 right-6 text-2xl animate-bounce" style="animation-delay: 35.2s;">
+      🎂
+     </div>
+    </div>
+   </div><!-- Main Card -->
+   <div class="card-enter relative w-full max-w-lg card-shadow rounded-3xl overflow-hidden" id="card-container" style="background: linear-gradient(180deg, #ffffff 0%, #fef7ff 100%); opacity: 0;"><!-- Decorative Top Border -->
+    <div class="h-3 w-full" id="top-border" style="background: linear-gradient(90deg, #ec4899, #8b5cf6, #3b82f6, #10b981, #fbbf24, #ef4444);"></div><!-- Balloons -->
+    <div class="absolute top-8 left-6 balloon">
+     <svg width="50" height="70" viewbox="0 0 50 70" id="balloon-1"><ellipse cx="25" cy="25" rx="22" ry="25" fill="#ec4899" /> <path d="M25 50 L23 55 L27 55 Z" fill="#ec4899" /> <path d="M25 55 Q20 60 25 70" stroke="#d1d5db" stroke-width="1.5" fill="none" /> <ellipse cx="18" cy="18" rx="5" ry="7" fill="rgba(255,255,255,0.3)" />
+     </svg>
+    </div>
+    <div class="absolute top-12 right-8 balloon-reverse">
+     <svg width="45" height="65" viewbox="0 0 50 70" id="balloon-2"><ellipse cx="25" cy="25" rx="20" ry="23" fill="#8b5cf6" /> <path d="M25 48 L23 53 L27 53 Z" fill="#8b5cf6" /> <path d="M25 53 Q30 58 25 68" stroke="#d1d5db" stroke-width="1.5" fill="none" /> <ellipse cx="18" cy="18" rx="4" ry="6" fill="rgba(255,255,255,0.3)" />
+     </svg>
+    </div>
+    <div class="absolute top-20 left-16 balloon" style="animation-delay: 0.5s;">
+     <svg width="40" height="55" viewbox="0 0 50 70" id="balloon-3"><ellipse cx="25" cy="25" rx="18" ry="21" fill="#3b82f6" /> <path d="M25 46 L23 51 L27 51 Z" fill="#3b82f6" /> <path d="M25 51 Q22 56 25 65" stroke="#d1d5db" stroke-width="1.5" fill="none" /> <ellipse cx="18" cy="18" rx="4" ry="5" fill="rgba(255,255,255,0.3)" />
+     </svg>
+    </div><!-- Sparkles -->
+    <div class="absolute top-16 right-24 sparkle" style="animation-delay: 0.3s;">
+     <svg width="20" height="20" viewbox="0 0 24 24" fill="#fbbf24"><path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" />
+     </svg>
+    </div>
+    <div class="absolute top-32 left-4 sparkle" style="animation-delay: 0.8s;">
+     <svg width="16" height="16" viewbox="0 0 24 24" fill="#ec4899"><path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" />
+     </svg>
+    </div><!-- Content -->
+    <div class="px-8 pt-16 pb-10 text-center relative z-10"><!-- Birthday Cake Icon -->
+     <div class="mb-6 flex justify-center">
+      <svg width="80" height="80" viewbox="0 0 100 100" id="cake-icon"><rect x="20" y="50" width="60" height="35" rx="5" fill="#fbbf24" /> <rect x="15" y="45" width="70" height="10" rx="3" fill="#f59e0b" /> <rect x="25" y="55" width="50" height="8" rx="2" fill="#fef3c7" /> <ellipse cx="30" cy="70" rx="8" ry="5" fill="#ec4899" /> <ellipse cx="50" cy="70" rx="8" ry="5" fill="#8b5cf6" /> <ellipse cx="70" cy="70" rx="8" ry="5" fill="#3b82f6" /> <rect x="48" y="25" width="4" height="20" fill="#fef3c7" /> <ellipse cx="50" cy="22" rx="6" ry="8" fill="#fbbf24" /> <ellipse cx="50" cy="18" rx="3" ry="5" fill="#ef4444">
+        <animate attributename="opacity" values="1;0.5;1" dur="1s" repeatcount="indefinite" />
+       </ellipse> <rect x="33" y="30" width="3" height="15" fill="#fef3c7" /> <ellipse cx="34.5" cy="27" rx="4" ry="6" fill="#fbbf24" /> <ellipse cx="34.5" cy="24" rx="2" ry="4" fill="#f97316">
+        <animate attributename="opacity" values="1;0.6;1" dur="0.8s" repeatcount="indefinite" />
+       </ellipse> <rect x="64" y="30" width="3" height="15" fill="#fef3c7" /> <ellipse cx="65.5" cy="27" rx="4" ry="6" fill="#fbbf24" /> <ellipse cx="65.5" cy="24" rx="2" ry="4" fill="#f97316">
+        <animate attributename="opacity" values="1;0.7;1" dur="1.2s" repeatcount="indefinite" />
+       </ellipse>
+      </svg>
+     </div><!-- Main Greeting -->
+     <h1 id="main-message" class="font-dancing text-5xl md:text-6xl font-bold mb-4" style="color: #ec4899;">Selamat Ulang Tahun!</h1><!-- Recipient Name -->
+     <p id="recipient-name" class="font-playfair text-3xl md:text-4xl font-semibold mb-6" style="color: #8b5cf6;">Mama</p><!-- Decorative Line -->
+     <div class="flex items-center justify-center gap-3 mb-6">
+      <div class="h-0.5 w-16 rounded" style="background: linear-gradient(90deg, transparent, #fbbf24);"></div><span class="text-2xl">🎂</span>
+      <div class="h-0.5 w-16 rounded" style="background: linear-gradient(90deg, #fbbf24, transparent);"></div>
+     </div><!-- Wish Message -->
+     <p id="wish-message" class="font-playfair text-lg md:text-xl leading-relaxed mb-8 px-4" style="color: #6b7280;">Terimakasih atas doa, pengorbanan dan cinta yang tak pernah putus buat kami. Semoga mama selalu di beri kesehatan,umur panjang dan kebahgiaan</p><!-- Gift Icons Row -->
+     <div class="flex justify-center gap-4 mb-8"><span class="text-3xl transform hover:scale-125 transition-transform cursor-default">🎁</span> <span class="text-3xl transform hover:scale-125 transition-transform cursor-default">🎈</span> <span class="text-3xl transform hover:scale-125 transition-transform cursor-default">🎉</span> <span class="text-3xl transform hover:scale-125 transition-transform cursor-default">💝</span> <span class="text-3xl transform hover:scale-125 transition-transform cursor-default">✨</span>
+     </div><!-- Sender -->
+     <div class="pt-4 border-t" style="border-color: #fde68a;">
+      <p class="text-sm uppercase tracking-widest mb-2" style="color: #9ca3af;">Dengan penuh kasih sayang,</p>
+      <p id="sender-name" class="font-dancing text-2xl font-bold" style="color: #ec4899;">Anak mu yang paling ganteng (ryan)</p>
+     </div>
+    </div><!-- Bottom Decoration -->
+    <div class="h-2 w-full" style="background: linear-gradient(90deg, #fbbf24, #f59e0b, #fbbf24);"></div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      recipient_name: 'MAMA',
+      main_message: 'Selamat Ulang Tahun Mama!',
+      wish_message: 'Semoga di hari istimewa ini, semua harapan dan impianmu tercapai. Bahagia selalu dan diberkahi dalam setiap langkah! 🌟',
+      sender_name: 'Anak mu yang paling ganteng (ryan)',
+      background_color: '#fef3c7',
+      card_color: '#ffffff',
+      primary_accent: '#ec4899',
+      secondary_accent: '#8b5cf6',
+      text_color: '#6b7280',
+      font_family: 'Playfair Display',
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      const recipientEl = document.getElementById('recipient-name');
+      const mainMsgEl = document.getElementById('main-message');
+      const wishMsgEl = document.getElementById('wish-message');
+      const senderEl = document.getElementById('sender-name');
+      const appWrapper = document.getElementById('app-wrapper');
+      const cardContainer = document.getElementById('card-container');
+
+      if (recipientEl) {
+        recipientEl.textContent = config.recipient_name || defaultConfig.recipient_name;
+        recipientEl.style.color = config.secondary_accent || defaultConfig.secondary_accent;
+      }
+
+      if (mainMsgEl) {
+        mainMsgEl.textContent = config.main_message || defaultConfig.main_message;
+        mainMsgEl.style.color = config.primary_accent || defaultConfig.primary_accent;
+      }
+
+      if (wishMsgEl) {
+        wishMsgEl.textContent = config.wish_message || defaultConfig.wish_message;
+        wishMsgEl.style.color = config.text_color || defaultConfig.text_color;
+      }
+
+      if (senderEl) {
+        senderEl.textContent = config.sender_name || defaultConfig.sender_name;
+        senderEl.style.color = config.primary_accent || defaultConfig.primary_accent;
+      }
+
+      // Apply background color
+      const bgColor = config.background_color || defaultConfig.background_color;
+      if (appWrapper) {
+        appWrapper.style.background = `linear-gradient(135deg, ${bgColor} 0%, ${adjustBrightness(bgColor, -10)} 50%, ${adjustBrightness(bgColor, -20)} 100%)`;
+      }
+
+      // Apply card color
+      const cardColor = config.card_color || defaultConfig.card_color;
+      if (cardContainer) {
+        cardContainer.style.background = `linear-gradient(180deg, ${cardColor} 0%, ${adjustBrightness(cardColor, -3)} 100%)`;
+      }
+
+      // Apply font
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseStack = 'serif';
+      if (recipientEl) recipientEl.style.fontFamily = `${customFont}, ${baseStack}`;
+      if (wishMsgEl) wishMsgEl.style.fontFamily = `${customFont}, ${baseStack}`;
+
+      // Apply font size
+      const baseSize = config.font_size || defaultConfig.font_size;
+      if (mainMsgEl) mainMsgEl.style.fontSize = `${baseSize * 3}px`;
+      if (recipientEl) recipientEl.style.fontSize = `${baseSize * 2}px`;
+      if (wishMsgEl) wishMsgEl.style.fontSize = `${baseSize * 1.25}px`;
+      if (senderEl) senderEl.style.fontSize = `${baseSize * 1.5}px`;
+
+      // Update balloon colors
+      const balloon1 = document.querySelector('#balloon-1 ellipse');
+      const balloon2 = document.querySelector('#balloon-2 ellipse');
+      if (balloon1) balloon1.setAttribute('fill', config.primary_accent || defaultConfig.primary_accent);
+      if (balloon2) balloon2.setAttribute('fill', config.secondary_accent || defaultConfig.secondary_accent);
+    }
+
+    function adjustBrightness(hex, percent) {
+      const num = parseInt(hex.replace('#', ''), 16);
+      const amt = Math.round(2.55 * percent);
+      const R = Math.max(0, Math.min(255, (num >> 16) + amt));
+      const G = Math.max(0, Math.min(255, ((num >> 8) & 0x00FF) + amt));
+      const B = Math.max(0, Math.min(255, (num & 0x0000FF) + amt));
+      return '#' + (0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1);
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.card_color || defaultConfig.card_color,
+            set: (value) => {
+              config.card_color = value;
+              window.elementSdk.setConfig({ card_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_accent || defaultConfig.primary_accent,
+            set: (value) => {
+              config.primary_accent = value;
+              window.elementSdk.setConfig({ primary_accent: value });
+            }
+          },
+          {
+            get: () => config.secondary_accent || defaultConfig.secondary_accent,
+            set: (value) => {
+              config.secondary_accent = value;
+              window.elementSdk.setConfig({ secondary_accent: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['recipient_name', config.recipient_name || defaultConfig.recipient_name],
+        ['main_message', config.main_message || defaultConfig.main_message],
+        ['wish_message', config.wish_message || defaultConfig.wish_message],
+        ['sender_name', config.sender_name || defaultConfig.sender_name]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cb32d01773ece45',t:'MTc3MDYzODEwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
